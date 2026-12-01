@@ -54,14 +54,14 @@ cmd + shift - return : open -a '/Applications/Dia.app'
 #alt + shift - return: open -a '/Applications/Visual Studio Code.app'
 
 #Cursor
-ctrl - 3: open -a '/Applications/Cursor.app'
-ctrl + alt + cmd + shift - d: open -a '/Applications/Cursor.app'
-alt + shift - return: open -a '/Applications/Cursor.app'
+#ctrl - 3: open -a '/Applications/Cursor.app'
+#ctrl + alt + cmd + shift - d: open -a '/Applications/Cursor.app'
+#alt + shift - return: open -a '/Applications/Cursor.app'
 
 #Zed
-#ctrl - 3: open -a '/Applications/Zed.app'
-#ctrl + alt + cmd + shift - d: open -a '/Applications/Zed.app'
-#alt + shift - return: open -a '/Applications/Zed.app'
+ctrl - 3: open -a '/Applications/Zed.app'
+ctrl + alt + cmd + shift - d: open -a '/Applications/Zed.app'
+alt + shift - return: open -a '/Applications/Zed.app'
 
 
 #Antigravity
