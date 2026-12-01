@@ -7,6 +7,7 @@ typeset -U path PATH
 alias kdark='kitty @ set-colors -a ~/.config/kitty/kitty-dark.conf'
 alias klight='kitty @ set-colors -a ~/.config/kitty/kitty-light.conf'
 alias yabr='yabai --restart-service'
+alias skhdr='skhd --restart-service'
 
 if [[ $TERM == "xterm-kitty" ]]; then
   # Set the kitty theme based on the dark-mode stotus
