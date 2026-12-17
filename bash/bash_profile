@@ -1,0 +1,57 @@
+[[ $- == *i* ]] || return 0
+
+[ -f ~/.bashrc ] && source ~/.bashrc
+
+infocmp &>/dev/null || export TERM=xterm-256color
+
+HISTSIZE=20000
+HISTFILESIZE=100000
+HISTCONTROL=ignoreboth
+shopt -s histappend checkwinsize autocd
+
+bind 'set completion-ignore-case on'
+bind '"\e[A": history-search-backward'
+bind '"\e[B": history-search-forward'
+
+if command -v nvim >/dev/null; then
+  export EDITOR=nvim
+elif [ -x ~/nvim.appimage ]; then
+  export EDITOR=~/nvim.appimage
+else
+  export EDITOR=vim
+fi
+alias v='$EDITOR'
+alias vi='$EDITOR'
+alias vim='$EDITOR'
+
+alias ls='ls --color=auto'
+alias l='ls -lah'
+alias ll='ls -lh'
+alias la='ls -lAh'
+alias grep='grep -n --color'
+alias ..='cd ..'
+alias ...='cd ../..'
+alias ....='cd ../../..'
+
+alias gpmain='git pull origin main'
+alias gpmaster='git pull origin master'
+
+git_branch() {
+  git symbolic-ref --short HEAD 2>/dev/null || git rev-parse --short HEAD 2>/dev/null
+}
+
+git_dirty() {
+  [ -n "$(git status --porcelain --untracked-files=no 2>/dev/null)" ] && echo '*'
+}
+
+set_prompt() {
+  local purple='\[\e[38;5;141m\]' blue='\[\e[38;5;75m\]' pink='\[\e[38;5;168m\]'
+  local orange='\[\e[38;5;214m\]' cyan='\[\e[38;5;39m\]' gray='\[\e[38;5;253m\]' reset='\[\e[0m\]'
+  local git_info=''
+  prompt_branch=$(git_branch)
+  if [ -n "$prompt_branch" ]; then
+    git_info="$blue($pink\${prompt_branch}$orange$(git_dirty)$blue)"
+  fi
+  PS1="$purple\u$git_info$cyan\w $gray\\\$$reset "
+}
+PROMPT_COMMAND=set_prompt

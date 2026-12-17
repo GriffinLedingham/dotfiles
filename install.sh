@@ -35,6 +35,7 @@ Darwin)
     echo "installed /usr/local/libexec/yabai-load-sa"
     ;;
 Linux)
+    link bash/bash_profile ~/.bash_profile
     link cursor/settings.json ~/.config/Cursor/User/settings.json
     link cursor/keybindings.json ~/.config/Cursor/User/keybindings.json
     link i3/config ~/.config/i3/config
